@@ -464,7 +464,7 @@ button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit
 .litem .ld.g b,.litem .ld.g svg{color:#0A645A}
 .litem svg{width:14px;height:14px;stroke-width:1.5;flex:none}
 .ltag{display:inline-block;height:24px;line-height:24px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:600}
-.ltag.tg{background:#E6F6F1;color:#0A645A}.ltag.ty{background:#FFFAE3;color:#85682A}.ltag.tn{background:#EAECF0;color:#3C4646}.ltag.tc{background:#F2F4F7;color:#8C9696}
+.ltag.tg{background:#E6F6F1;color:#0A645A}.ltag.ty{background:#FFFAE3;color:#85682A}.ltag.tn{background:#EAECF0;color:#3C4646}.ltag.tc{background:#F2F4F7;color:#8C9696}.ltag.tf{background:#DEF9E1;color:#06A217}.ltag.tf svg{width:15px;height:15px;stroke-width:2.9;margin:-2px 1px 0 -2px;vertical-align:middle}
 .lname{margin-top:8px;font-size:14px;line-height:16px;font-weight:600;color:#2B3333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ltype{margin-top:8px;display:flex;align-items:center;gap:4px;font-size:12px;line-height:17px;color:#646E6E;min-width:0}
 .ltype svg{color:#3C4646}
@@ -676,15 +676,15 @@ const LIST_ITEMS=[
   {t:'end',date:'25/12',per:'Manhã',tag:['Visita confirmada','tg'],name:'2x Internet 800 Mega',city:'Uberlândia',act:'ord:end:confirmada'},
   {t:'inst',date:'03/01',per:'Tarde',tag:['Visita agendada','tg'],name:'Internet 300 Mega',city:'Uberlândia',act:'ord:x:x'},
   {t:'corr',tag:['Em andamento','tn'],name:'Internet 800 Mega',city:'Uberlândia',act:'ord:corr:analise'},
-  {t:'corr',tag:['Finalizado','tg'],name:'Internet 300 Mega',city:'Uberlândia',act:'ord:x:x'},
-  {t:'end',tag:['Finalizado','tg'],name:'Internet 500 Mega',city:'Uberlândia',act:'ord:x:x'},
+  {t:'corr',tag:['Finalizado','tf'],name:'Internet 300 Mega',city:'Uberlândia',act:'ord:x:x'},
+  {t:'end',tag:['Finalizado','tf'],name:'Internet 500 Mega',city:'Uberlândia',act:'ord:x:x'},
   {t:'inst',tag:['Cancelado','tc'],name:'Internet 500 Mega',city:'Uberlândia',act:'ord:x:x'}
 ];
 function listBody(chip){
   const items=LIST_ITEMS.filter(i=>chip==='all'||i.t===chip).map(i=>{
     const ty=LIST_TYPES[i.t];
     const when=i.date?`<div class="ld${i.green?' g':''}">${ic('calendar')}<b>${i.date}</b><span>· ${i.per}</span></div>`:'';
-    return `<button class="litem" data-act="${i.act}">${when}<span class="ltag ${i.tag[1]}">${i.tag[0]}</span><div class="lname">${i.name}</div><div class="ltype">${ic(ty[0])}<b>${ty[1]}</b><span>· ${i.city}</span></div></button>`;
+    return `<button class="litem" data-act="${i.act}">${when}<span class="ltag ${i.tag[1]}">${i.tag[1]==='tf'?ic('check'):''}${i.tag[0]}</span><div class="lname">${i.name}</div><div class="ltype">${ic(ty[0])}<b>${ty[1]}</b><span>· ${i.city}</span></div></button>`;
   }).join('');
   return `<p class="ldesc">Veja todos os pedidos em andamento que você tem com a Algar</p><div class="lchips" role="tablist" aria-label="Tipo do pedido">${LIST_CHIPS.map(c=>`<button class="lchip${c[0]===chip?' on':''}" role="tab" aria-selected="${c[0]===chip}" data-act="chip:${c[0]}">${c[1]}</button>`).join('')}</div><div class="llist">${items}</div>`;
 }

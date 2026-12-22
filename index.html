@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Concept · Tracking de OS · manutenção corretiva e alteração de endereço</title>
+<title>Concept · Tracking de OS · alteração de endereço</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -553,12 +553,6 @@ button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit
 <body>
 <div class="stage">
   <div class="toolbar" role="toolbar" aria-label="Controles do concept">
-    <span class="lab">TIPO</span>
-    <div class="seg" role="group" aria-label="Tipo de pedido">
-      <button id="t-corr" aria-pressed="true">Manutenção corretiva</button>
-      <button id="t-end" aria-pressed="false">Alteração de endereço</button>
-    </div>
-    <span class="div"></span>
     <span class="lab">CENÁRIO</span>
     <label class="picker"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Escolher cenário</span>
       <select id="scenario"></select>
@@ -1147,25 +1141,21 @@ $screen.addEventListener('click',e=>{
 function openOrder(a){
   const [,ty,stg]=a.split(':');
   if(ty==='x'){ toast('Este pedido não faz parte deste concept'); return; }
-  if(ty!==S.type){ S.type=ty; syncType(ty); }
+  if(ty!==FIXED_TYPE){ toast('Este pedido não faz parte deste concept'); return; }
   S.stage=stg; S.scheduled=!['agendar','analise'].includes(stg); S.chain=true; S.notify=true; S.homeConfirmed=false;
   go(ty==='corr'&&stg==='analise'?'onb':'track');
 }
 function ripple(el,e){ const r=el.getBoundingClientRect(); const s=document.createElement('span'); s.className='ripple'; const d=Math.max(r.width,r.height)*.6; s.style.width=s.style.height=d+'px'; s.style.left=(e.clientX-r.left-d/2)/scaleNow+'px'; s.style.top=(e.clientY-r.top-d/2)/scaleNow+'px'; el.style.position='relative'; el.style.overflow='hidden'; el.appendChild(s); setTimeout(()=>s.remove(),520); }
 
 /* ---------- Cenários ---------- */
-
+const FIXED_TYPE='end';
 const sel=document.getElementById('scenario');
 const DEFAULT_SCN={corr:'c-jornada',end:'e-jornada'};
 function buildScenarios(ty,val){
   sel.innerHTML=SCN[ty].map(([g,items])=>`<optgroup label="${g}">${items.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</optgroup>`).join('');
   sel.value=val;
 }
-function syncType(ty){
-  document.getElementById('t-corr').setAttribute('aria-pressed',ty==='corr');
-  document.getElementById('t-end').setAttribute('aria-pressed',ty==='end');
-  buildScenarios(ty,DEFAULT_SCN[ty]);
-}
+function syncType(ty){ buildScenarios(ty,DEFAULT_SCN[ty]); }
 function start(){
   clearTimers(); closeSheet(true); document.querySelectorAll('.push,.sys-dim,.share,.toast,.coach,.coach-ring').forEach(n=>n.remove());
   $screen.querySelectorAll('.layer').forEach(l=>l.remove());
@@ -1176,8 +1166,6 @@ function start(){
 }
 sel.onchange=start;
 document.getElementById('reset').onclick=start;
-document.getElementById('t-corr').onclick=()=>{ syncType('corr'); start(); };
-document.getElementById('t-end').onclick=()=>{ syncType('end'); start(); };
 function setPlatform(p){ platform=p; document.body.classList.toggle('android',p==='android'); document.getElementById('p-ios').setAttribute('aria-pressed',p==='ios'); document.getElementById('p-and').setAttribute('aria-pressed',p==='android'); const cur=stack[stack.length-1]; if(cur) render(cur,'none'); }
 document.getElementById('p-ios').onclick=()=>setPlatform('ios');
 document.getElementById('p-and').onclick=()=>setPlatform('android');
@@ -1188,7 +1176,7 @@ function fit(){ const dev=document.getElementById('device'); const mobile=innerW
   if(mobile){ const s=innerWidth/393; scaleNow=s; dev.style.transform=`scale(${s})`; dev.style.transformOrigin='top left'; dev.style.width='393px'; dev.style.height='852px'; dev.style.marginBottom=`${852*s-852}px`; dev.style.marginRight=`${393*s-393}px`; dev.style.alignSelf='flex-start'; }
   else { const avail=innerHeight-110; const s=Math.min(1,avail/876); scaleNow=s; dev.style.transform=`scale(${s})`; dev.style.transformOrigin='center top'; dev.style.margin=`0 0 ${876*s-876}px`; dev.style.width=''; dev.style.height=''; dev.style.alignSelf=''; } }
 addEventListener('resize',fit); fit();
-syncType('corr');
+syncType('end');
 start();
 </script>
 </body>
